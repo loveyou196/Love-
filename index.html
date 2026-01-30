@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Love Unlock ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0; padding: 0;
+            background: radial-gradient(circle, #fff0f3 0%, #ffc1cf 100%);
+            font-family: 'Dancing Script', cursive;
+            overflow: hidden; height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        /* Front Floating Emojis */
+        .floating-emoji {
+            position: absolute; z-index: 2000;
+            pointer-events: none;
+            animation: moveUp 4s linear forwards;
+        }
+        @keyframes moveUp {
+            0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+            100% { transform: translateY(-20vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        /* Card Style */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px; border-radius: 30px;
+            box-shadow: 0 15px 50px rgba(255, 77, 109, 0.4);
+            width: 85%; max-width: 350px;
+            text-align: center; z-index: 100;
+            border: 4px solid #ff4d6d;
+            margin-bottom: 120px; /* Ads এর জন্য নিচে জায়গা রাখা হয়েছে */
+        }
+
+        .input-box {
+            width: 85%; padding: 12px; margin: 10px 0;
+            border: 2px solid #ff8fa3; border-radius: 30px;
+            font-size: 1.1rem; text-align: center; outline: none;
+        }
+
+        .btn {
+            background: #25D366; color: white; padding: 12px 25px;
+            border-radius: 50px; text-decoration: none;
+            display: inline-block; font-size: 1.1rem; font-weight: bold;
+            cursor: pointer; border: none; margin-top: 10px;
+        }
+
+        /* Final Screen */
+        #finalScreen {
+            display: none; position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #fff0f3; z-index: 3000;
+            flex-direction: column; align-items: center; justify-content: center;
+        }
+
+        .kissing-couple { font-size: 80px; animation: bounce 1.2s infinite; }
+        @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+
+        .letter-pad {
+            background: white; padding: 20px; width: 80%;
+            border-radius: 15px; border-left: 10px solid #ff4d6d;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: left; font-size: 1.3rem;
+            margin-bottom: 120px;
+        }
+
+        /* Double Ad Container - ফিক্সড নিচে */
+        .double-ad-wrapper {
+            position: fixed;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            width: 320px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px; /* দুটি অ্যাড এর মাঝে গ্যাপ */
+        }
+    </style>
+</head>
+<body onclick="startMusic()">
+
+    <audio id="bgMusic" loop src="https://www.soundjay.com/misc/romantic-music-box-01.mp3"></audio>
+
+    <div class="card" id="startCard">
+        <h1 style="color: #ff4d6d; font-family: 'Pacifico'; font-size: 2rem;">Kiss & Wish 💋</h1>
+        <input type="text" id="boy" class="input-box" placeholder="Boy's Name">
+        <input type="text" id="girl" class="input-box" placeholder="Girl's Name">
+        <p style="font-size: 0.9rem;">Share to Unlock the Magic! 💝</p>
+        <button class="btn" onclick="shareAndUnlock()">Share & Unlock 🎁</button>
+    </div>
+
+    <div id="finalScreen">
+        <div class="kissing-couple">👨‍❤️‍💋‍👩</div>
+        <div class="letter-pad">
+            <p>Dear <span id="to"></span>,</p>
+            <p id="msg"></p>
+            <p style="text-align: right; color:#ff4d6d;">— Forever Yours, <span id="from"></span></p>
+        </div>
+        <button class="btn" style="background:#ff4d6d;" onclick="finalShare()">Share Love Letter 💋</button>
+    </div>
+
+    <div class="double-ad-wrapper">
+        <div id="ad-unit-1">
+            <script type="text/javascript">
+                atOptions = { 'key' : 'b573297b8af97b801d91294ad7788439', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+            </script>
+            <script type="text/javascript" src="https://www.highperformanceformat.com/b573297b8af97b801d91294ad7788439/invoke.js"></script>
+        </div>
+        
+        <div id="ad-unit-2">
+            <script type="text/javascript">
+                atOptions = { 'key' : 'b573297b8af97b801d91294ad7788439', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+            </script>
+            <script type="text/javascript" src="https://www.highperformanceformat.com/b573297b8af97b801d91294ad7788439/invoke.js"></script>
+        </div>
+    </div>
+
+    <script>
+        function startMusic() { document.getElementById('bgMusic').play(); }
+
+        function createEmoji() {
+            const items = ['❤️', '💋', '💖', '😘'];
+            const e = document.createElement('div');
+            e.className = 'floating-emoji';
+            e.innerHTML = items[Math.floor(Math.random() * items.length)];
+            e.style.left = Math.random() * 100 + 'vw';
+            e.style.fontSize = (Math.random() * 25 + 25) + 'px';
+            document.body.appendChild(e);
+            setTimeout(() => e.remove(), 4000);
+        }
+        setInterval(createEmoji, 400);
+
+        const loveTexts = [
+            "Every heartbeat of mine whispers your name. You are my world and my only wish! 💋",
+            "I want to be your favorite hello and your hardest goodbye. I love you to the moon and back! ❤️",
+            "Life is incomplete without you. You are my soulmate and my everything. Forever together! 💖"
+        ];
+
+        function shareAndUnlock() {
+            const b = document.getElementById('boy').value;
+            const g = document.getElementById('girl').value;
+            if(!b || !g) { alert("Please enter names!"); return; }
+
+            const text = `Hey! ❤️ ${b} sent a secret kissing wish for ${g}! 💋 Click to unlock: ${window.location.href}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+
+            setTimeout(() => {
+                document.getElementById('startCard').style.display = 'none';
+                document.getElementById('finalScreen').style.display = 'flex';
+                document.getElementById('to').innerText = g;
+                document.getElementById('from').innerText = b;
+                document.getElementById('msg').innerText = loveTexts[Math.floor(Math.random() * loveTexts.length)];
+            }, 2500);
+        }
+
+        function finalShare() {
+            const b = document.getElementById('from').innerText;
+            const g = document.getElementById('to').innerText;
+            const text = `Wow! 😍 Look at this Love Letter from ${b} to ${g}! 💖 Read here: ${window.location.href}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
